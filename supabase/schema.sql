@@ -245,13 +245,13 @@ create index if not exists idx_guru_role         on public.guru(role);
 create index if not exists idx_rombel_wali       on public.rombel(wali_id);
 create index if not exists idx_siswa_status      on public.siswa(status);
 create index if not exists idx_anggota_rombel_rombel on public.anggota_rombel(rombel_id);
+create index if not exists idx_anggota_rombel_rombel_ta on public.anggota_rombel(rombel_id, tahun_ajaran);
 create index if not exists idx_anggota_rombel_ta     on public.anggota_rombel(tahun_ajaran);
 create index if not exists idx_modul_ajar_guru   on public.modul_ajar(guru_id);
 create index if not exists idx_modul_ajar_rombel on public.modul_ajar(rombel_id);
 
 create index if not exists idx_jurnal_guru_tgl     on public.jurnal_mengajar(guru_id, tanggal);
 create index if not exists idx_jurnal_rombel       on public.jurnal_mengajar(rombel_id);
-create index if not exists idx_jurnal_ta_sem       on public.jurnal_mengajar(tahun_ajaran, semester);
 create index if not exists idx_presensi_rombel_tgl on public.presensi(rombel_id, tanggal);
 create index if not exists idx_presensi_guru        on public.presensi(guru_id);
 create index if not exists idx_presensi_siswa      on public.presensi(siswa_id);
@@ -507,12 +507,20 @@ grant execute on function public.is_admin() to authenticated;
 -- Trigger: perbarui updated_at otomatis (modul jurnal/presensi/paket soal)
 -- -------------------------------------------------------------
 create or replace function public.cc_set_updated_at()
-returns trigger language plpgsql
+returns trigger language plpgsql set search_path = public
 as $$
 begin
     new.updated_at = now();
     return new;
 end $$;
+
+-- RPC keepalive (SECURITY INVOKER, bisa dipanggil anon untuk monitoring)
+create or replace function public.keepalive()
+returns integer language sql stable security invoker set search_path = public
+as $$ select 1 $$;
+revoke all on function public.keepalive() from public;
+grant execute on function public.keepalive() to anon;
+grant execute on function public.keepalive() to authenticated;
 
 do $$
 declare t text;
@@ -525,7 +533,6 @@ end $$;
 
 -- =============================================================
 -- Row Level Security
--- Baca: semua user yang login. Tulis: hanya admin.
 -- =============================================================
 alter table public.sekolah        enable row level security;
 alter table public.guru           enable row level security;
@@ -533,67 +540,69 @@ alter table public.rombel         enable row level security;
 alter table public.siswa          enable row level security;
 alter table public.anggota_rombel enable row level security;
 alter table public.modul_ajar     enable row level security;
+alter table public.jurnal_mengajar enable row level security;
+alter table public.presensi       enable row level security;
+alter table public.paket_soal     enable row level security;
+alter table public.bank_soal      enable row level security;
+alter table public.paket_soal_butir enable row level security;
 
-do $$
-declare t text;
-begin
-    foreach t in array array['sekolah', 'guru', 'rombel', 'siswa', 'anggota_rombel', 'modul_ajar'] loop
-        execute format('drop policy if exists "demo_all_%1$s" on public.%1$s;', t);
-        execute format('drop policy if exists "read_%1$s" on public.%1$s;', t);
-        execute format('drop policy if exists "admin_%1$s" on public.%1$s;', t);
-    end loop;
-end $$;
-
+-- Tabel master: SELECT untuk semua authenticated; tulis hanya admin
 create policy read_sekolah on public.sekolah    for select to authenticated using (true);
 create policy read_guru    on public.guru       for select to authenticated using (true);
 create policy read_rombel  on public.rombel     for select to authenticated using (true);
 create policy read_siswa   on public.siswa      for select to authenticated using (true);
-create policy read_modul   on public.modul_ajar for select to authenticated using (guru_id = auth.uid() or public.is_admin());
 create policy read_anggota_rombel on public.anggota_rombel for select to authenticated using (true);
 
-create policy admin_sekolah on public.sekolah    for all to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy admin_guru    on public.guru       for all to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy admin_rombel  on public.rombel     for all to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy admin_siswa   on public.siswa      for all to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy admin_anggota_rombel on public.anggota_rombel for all to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy write_modul   on public.modul_ajar for all to authenticated
-    using (guru_id = auth.uid() or public.is_admin()) with check (guru_id = auth.uid() or public.is_admin());
+create policy admin_sekolah_insert on public.sekolah for insert to authenticated with check ((select public.is_admin()));
+create policy admin_sekolah_update on public.sekolah for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy admin_sekolah_delete on public.sekolah for delete to authenticated using ((select public.is_admin()));
 
--- Modul jurnal/presensi/paket soal: baca untuk user login,
--- tulis hanya oleh pemilik data (guru_id = auth.uid()) atau admin.
-alter table public.jurnal_mengajar enable row level security;
-alter table public.presensi       enable row level security;
-alter table public.paket_soal     enable row level security;
+create policy admin_guru_insert on public.guru for insert to authenticated with check ((select public.is_admin()));
+create policy admin_guru_update on public.guru for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy admin_guru_delete on public.guru for delete to authenticated using ((select public.is_admin()));
 
-create policy read_jurnal_mengajar on public.jurnal_mengajar for select to authenticated using (guru_id = auth.uid() or public.is_admin());
+create policy admin_rombel_insert on public.rombel for insert to authenticated with check ((select public.is_admin()));
+create policy admin_rombel_update on public.rombel for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy admin_rombel_delete on public.rombel for delete to authenticated using ((select public.is_admin()));
+
+create policy admin_siswa_insert on public.siswa for insert to authenticated with check ((select public.is_admin()));
+create policy admin_siswa_update on public.siswa for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy admin_siswa_delete on public.siswa for delete to authenticated using ((select public.is_admin()));
+
+create policy admin_anggota_rombel_insert on public.anggota_rombel for insert to authenticated with check ((select public.is_admin()));
+create policy admin_anggota_rombel_update on public.anggota_rombel for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy admin_anggota_rombel_delete on public.anggota_rombel for delete to authenticated using ((select public.is_admin()));
+
+-- Data milik guru: satu policy ALL (baca + tulis) per tabel
+create policy write_modul on public.modul_ajar for all to authenticated
+    using (guru_id = (select auth.uid()) or (select public.is_admin()))
+    with check (guru_id = (select auth.uid()) or (select public.is_admin()));
+
 create policy write_jurnal_mengajar on public.jurnal_mengajar for all to authenticated
-    using (guru_id = auth.uid() or public.is_admin()) with check (guru_id = auth.uid() or public.is_admin());
+    using (guru_id = (select auth.uid()) or (select public.is_admin()))
+    with check (guru_id = (select auth.uid()) or (select public.is_admin()));
 
-create policy read_presensi on public.presensi for select to authenticated using (guru_id = auth.uid() or public.is_admin());
 create policy write_presensi on public.presensi for all to authenticated
-    using (guru_id = auth.uid() or public.is_admin()) with check (guru_id = auth.uid() or public.is_admin());
+    using (guru_id = (select auth.uid()) or (select public.is_admin()))
+    with check (guru_id = (select auth.uid()) or (select public.is_admin()));
 
-create policy read_paket_soal on public.paket_soal for select to authenticated using (guru_id = auth.uid() or public.is_admin());
 create policy write_paket_soal on public.paket_soal for all to authenticated
-    using (guru_id = auth.uid() or public.is_admin()) with check (guru_id = auth.uid() or public.is_admin());
+    using (guru_id = (select auth.uid()) or (select public.is_admin()))
+    with check (guru_id = (select auth.uid()) or (select public.is_admin()));
 
-alter table public.bank_soal enable row level security;
-alter table public.paket_soal_butir enable row level security;
-
-create policy read_bank_soal on public.bank_soal for select to authenticated using (guru_id = auth.uid() or public.is_admin());
 create policy write_bank_soal on public.bank_soal for all to authenticated
-    using (guru_id = auth.uid() or public.is_admin()) with check (guru_id = auth.uid() or public.is_admin());
+    using (guru_id = (select auth.uid()) or (select public.is_admin()))
+    with check (guru_id = (select auth.uid()) or (select public.is_admin()));
 
-create policy read_paket_soal_butir on public.paket_soal_butir for select to authenticated using (exists (select 1 from public.paket_soal p where p.id = paket_soal_butir.paket_id and (p.guru_id = auth.uid() or public.is_admin())));
 create policy write_paket_soal_butir on public.paket_soal_butir for all to authenticated
-    using (exists (select 1 from public.paket_soal p where p.id = paket_soal_butir.paket_id and (p.guru_id = auth.uid() or public.is_admin())))
-    with check (exists (select 1 from public.paket_soal p where p.id = paket_soal_butir.paket_id and (p.guru_id = auth.uid() or public.is_admin())));
+    using (exists (select 1 from public.paket_soal p where p.id = paket_soal_butir.paket_id and (p.guru_id = (select auth.uid()) or (select public.is_admin()))))
+    with check (exists (select 1 from public.paket_soal p where p.id = paket_soal_butir.paket_id and (p.guru_id = (select auth.uid()) or (select public.is_admin()))));
 
 alter table public.system_monitor enable row level security;
 alter table public.app_secrets enable row level security;
 
-create policy read_system_monitor on public.system_monitor for select to authenticated using (public.is_admin());
-create policy read_app_secrets_admin on public.app_secrets for select to authenticated using (public.is_admin());
+create policy read_system_monitor on public.system_monitor for select to authenticated using ((select public.is_admin()));
+create policy read_app_secrets_admin on public.app_secrets for select to authenticated using ((select public.is_admin()));
 
 -- Bucket storage: sekolah-assets (public, KOP/TTD) dan classcraft-backups (privat, backup otomatis)
 insert into storage.buckets (id, name, public) values ('sekolah-assets', 'sekolah-assets', true) on conflict (id) do nothing;
