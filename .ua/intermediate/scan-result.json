@@ -1,0 +1,499 @@
+{
+  "name": "ClassCraft",
+  "description": "ClassCraft SMP is a static HTML + vanilla JavaScript web application for teaching administration at Indonesian junior high schools (SMP), backed by Supabase (Postgres + Auth + RLS + Storage). It provides teacher (guru-*.html) and admin (admin-*.html) portals for attendance, lesson journals, lesson plans, question banks, class and promotion management, and backups, falling back to localStorage when Supabase is not configured.",
+  "languages": [
+    "css",
+    "html",
+    "javascript",
+    "json",
+    "markdown",
+    "sql",
+    "toml",
+    "ttf",
+    "unknown",
+    "woff2",
+    "yaml"
+  ],
+  "frameworks": [
+    "Tailwind CSS",
+    "Supabase",
+    "Font Awesome",
+    "GitHub Actions"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/smoke.yml",
+      "language": "yaml",
+      "sizeLines": 36,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".github/workflows/supabase-keepalive.yml",
+      "language": "yaml",
+      "sizeLines": 32,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".gitignore",
+      "language": "unknown",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".opencode/opencode.json",
+      "language": "json",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": "KEEPALIVE.md",
+      "language": "markdown",
+      "sizeLines": 42,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "MIGRATION_GUIDE.md",
+      "language": "markdown",
+      "sizeLines": 52,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "RESTORE.md",
+      "language": "markdown",
+      "sizeLines": 23,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "admin-backup.html",
+      "language": "html",
+      "sizeLines": 483,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "admin-guru.html",
+      "language": "html",
+      "sizeLines": 247,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "admin-kelas.html",
+      "language": "html",
+      "sizeLines": 587,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "admin-profil.html",
+      "language": "html",
+      "sizeLines": 193,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/app-data.js",
+      "language": "javascript",
+      "sizeLines": 791,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/supabase-config.js",
+      "language": "javascript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/fontawesome/all.min.css",
+      "language": "css",
+      "sizeLines": 5,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "assets/vendor/mammoth.browser.min.js",
+      "language": "javascript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/supabase-js.min.js",
+      "language": "javascript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/tailwind-play.js",
+      "language": "javascript",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-brands-400.ttf",
+      "language": "ttf",
+      "sizeLines": 2338,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-brands-400.woff2",
+      "language": "woff2",
+      "sizeLines": 406,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-regular-400.ttf",
+      "language": "ttf",
+      "sizeLines": 428,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-regular-400.woff2",
+      "language": "woff2",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-solid-900.ttf",
+      "language": "ttf",
+      "sizeLines": 3814,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-solid-900.woff2",
+      "language": "woff2",
+      "sizeLines": 477,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-v4compatibility.ttf",
+      "language": "ttf",
+      "sizeLines": 167,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/webfonts/fa-v4compatibility.woff2",
+      "language": "woff2",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "assets/vendor/xlsx.full.min.js",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "guru-absensi.html",
+      "language": "html",
+      "sizeLines": 618,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "guru-dashboard.html",
+      "language": "html",
+      "sizeLines": 115,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "guru-jurnal.html",
+      "language": "html",
+      "sizeLines": 766,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "guru-rpp.html",
+      "language": "html",
+      "sizeLines": 656,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "guru-soal.html",
+      "language": "html",
+      "sizeLines": 2013,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "index.html",
+      "language": "html",
+      "sizeLines": 90,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "login.html",
+      "language": "html",
+      "sizeLines": 16,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "scripts/smoke.test.js",
+      "language": "javascript",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "supabase/.gitignore",
+      "language": "unknown",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "supabase/README.md",
+      "language": "markdown",
+      "sizeLines": 63,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "supabase/config.toml",
+      "language": "toml",
+      "sizeLines": 23,
+      "fileCategory": "config"
+    },
+    {
+      "path": "supabase/migrations/20261114094748_classcraft_init_schema_v2.sql",
+      "language": "sql",
+      "sizeLines": 160,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261114094910_classcraft_add_modul_ajar_rombel_index.sql",
+      "language": "sql",
+      "sizeLines": 6,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261114095259_classcraft_hardening_auth_rls.sql",
+      "language": "sql",
+      "sizeLines": 128,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261114095442_classcraft_fix_auth_token_columns.sql",
+      "language": "sql",
+      "sizeLines": 55,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261114095509_classcraft_drop_password_hash_column.sql",
+      "language": "sql",
+      "sizeLines": 7,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261114095607_classcraft_revoke_is_admin_from_anon.sql",
+      "language": "sql",
+      "sizeLines": 7,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261115024215_classcraft_add_jurnal_presensi_paket_soal.sql",
+      "language": "sql",
+      "sizeLines": 129,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261115024237_classcraft_drop_legacy_jurnal_policies.sql",
+      "language": "sql",
+      "sizeLines": 12,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261115024706_classcraft_dedup_and_fk_hardening.sql",
+      "language": "sql",
+      "sizeLines": 59,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116113815_classcraft_rombel_ta_status_siswa.sql",
+      "language": "sql",
+      "sizeLines": 68,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116114405_classcraft_anggota_rombel.sql",
+      "language": "sql",
+      "sizeLines": 39,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116114532_classcraft_drop_siswa_rombel_id.sql",
+      "language": "sql",
+      "sizeLines": 9,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116115205_classcraft_anggota_rombel_ta_fk.sql",
+      "language": "sql",
+      "sizeLines": 32,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116115247_classcraft_admin_naik_kelas_dan_hapus_guru.sql",
+      "language": "sql",
+      "sizeLines": 137,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116115330_classcraft_set_ta_rombel_per_tingkat.sql",
+      "language": "sql",
+      "sizeLines": 13,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116120305_classcraft_fix_naik_kelas_aktifkan.sql",
+      "language": "sql",
+      "sizeLines": 105,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116122338_classcraft_rombel_ta_2026_2027.sql",
+      "language": "sql",
+      "sizeLines": 10,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261116122347_classcraft_semester_otomatis_naik_kelas.sql",
+      "language": "sql",
+      "sizeLines": 107,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117140811_classcraft_bank_soal.sql",
+      "language": "sql",
+      "sizeLines": 90,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117140916_classcraft_bank_soal_check_status.sql",
+      "language": "sql",
+      "sizeLines": 2,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117143248_classcraft_bank_soal_versi_riwayat.sql",
+      "language": "sql",
+      "sizeLines": 4,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117163002_classcraft_modul_ajar_rls.sql",
+      "language": "sql",
+      "sizeLines": 3,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117164048_classcraft_read_rls_restrict.sql",
+      "language": "sql",
+      "sizeLines": 24,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117164302_classcraft_storage_assets_bucket.sql",
+      "language": "sql",
+      "sizeLines": 20,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117164514_classcraft_presensi_guru_index.sql",
+      "language": "sql",
+      "sizeLines": 2,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117170000_classcraft_keepalive_fn.sql",
+      "language": "sql",
+      "sizeLines": 11,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117173918_classcraft_validation_checks.sql",
+      "language": "sql",
+      "sizeLines": 18,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117174026_classcraft_system_monitor.sql",
+      "language": "sql",
+      "sizeLines": 10,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/20261117174206_classcraft_auto_backup_setup.sql",
+      "language": "sql",
+      "sizeLines": 15,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/schema.sql",
+      "language": "sql",
+      "sizeLines": 673,
+      "fileCategory": "data"
+    }
+  ],
+  "totalFiles": 67,
+  "filteredByIgnore": 0,
+  "estimatedComplexity": "moderate",
+  "importMap": {
+    ".github/workflows/smoke.yml": [],
+    ".github/workflows/supabase-keepalive.yml": [],
+    ".gitignore": [],
+    ".opencode/opencode.json": [],
+    "KEEPALIVE.md": [],
+    "MIGRATION_GUIDE.md": [],
+    "RESTORE.md": [],
+    "admin-backup.html": [],
+    "admin-guru.html": [],
+    "admin-kelas.html": [],
+    "admin-profil.html": [],
+    "assets/app-data.js": [],
+    "assets/supabase-config.js": [],
+    "assets/vendor/fontawesome/all.min.css": [],
+    "assets/vendor/mammoth.browser.min.js": [],
+    "assets/vendor/supabase-js.min.js": [],
+    "assets/vendor/tailwind-play.js": [],
+    "assets/vendor/webfonts/fa-brands-400.ttf": [],
+    "assets/vendor/webfonts/fa-brands-400.woff2": [],
+    "assets/vendor/webfonts/fa-regular-400.ttf": [],
+    "assets/vendor/webfonts/fa-regular-400.woff2": [],
+    "assets/vendor/webfonts/fa-solid-900.ttf": [],
+    "assets/vendor/webfonts/fa-solid-900.woff2": [],
+    "assets/vendor/webfonts/fa-v4compatibility.ttf": [],
+    "assets/vendor/webfonts/fa-v4compatibility.woff2": [],
+    "assets/vendor/xlsx.full.min.js": [],
+    "guru-absensi.html": [],
+    "guru-dashboard.html": [],
+    "guru-jurnal.html": [],
+    "guru-rpp.html": [],
+    "guru-soal.html": [],
+    "index.html": [],
+    "login.html": [],
+    "scripts/smoke.test.js": [],
+    "supabase/.gitignore": [],
+    "supabase/README.md": [],
+    "supabase/config.toml": [],
+    "supabase/migrations/20261114094748_classcraft_init_schema_v2.sql": [],
+    "supabase/migrations/20261114094910_classcraft_add_modul_ajar_rombel_index.sql": [],
+    "supabase/migrations/20261114095259_classcraft_hardening_auth_rls.sql": [],
+    "supabase/migrations/20261114095442_classcraft_fix_auth_token_columns.sql": [],
+    "supabase/migrations/20261114095509_classcraft_drop_password_hash_column.sql": [],
+    "supabase/migrations/20261114095607_classcraft_revoke_is_admin_from_anon.sql": [],
+    "supabase/migrations/20261115024215_classcraft_add_jurnal_presensi_paket_soal.sql": [],
+    "supabase/migrations/20261115024237_classcraft_drop_legacy_jurnal_policies.sql": [],
+    "supabase/migrations/20261115024706_classcraft_dedup_and_fk_hardening.sql": [],
+    "supabase/migrations/20261116113815_classcraft_rombel_ta_status_siswa.sql": [],
+    "supabase/migrations/20261116114405_classcraft_anggota_rombel.sql": [],
+    "supabase/migrations/20261116114532_classcraft_drop_siswa_rombel_id.sql": [],
+    "supabase/migrations/20261116115205_classcraft_anggota_rombel_ta_fk.sql": [],
+    "supabase/migrations/20261116115247_classcraft_admin_naik_kelas_dan_hapus_guru.sql": [],
+    "supabase/migrations/20261116115330_classcraft_set_ta_rombel_per_tingkat.sql": [],
+    "supabase/migrations/20261116120305_classcraft_fix_naik_kelas_aktifkan.sql": [],
+    "supabase/migrations/20261116122338_classcraft_rombel_ta_2026_2027.sql": [],
+    "supabase/migrations/20261116122347_classcraft_semester_otomatis_naik_kelas.sql": [],
+    "supabase/migrations/20261117140811_classcraft_bank_soal.sql": [],
+    "supabase/migrations/20261117140916_classcraft_bank_soal_check_status.sql": [],
+    "supabase/migrations/20261117143248_classcraft_bank_soal_versi_riwayat.sql": [],
+    "supabase/migrations/20261117163002_classcraft_modul_ajar_rls.sql": [],
+    "supabase/migrations/20261117164048_classcraft_read_rls_restrict.sql": [],
+    "supabase/migrations/20261117164302_classcraft_storage_assets_bucket.sql": [],
+    "supabase/migrations/20261117164514_classcraft_presensi_guru_index.sql": [],
+    "supabase/migrations/20261117170000_classcraft_keepalive_fn.sql": [],
+    "supabase/migrations/20261117173918_classcraft_validation_checks.sql": [],
+    "supabase/migrations/20261117174026_classcraft_system_monitor.sql": [],
+    "supabase/migrations/20261117174206_classcraft_auto_backup_setup.sql": [],
+    "supabase/schema.sql": []
+  }
+}

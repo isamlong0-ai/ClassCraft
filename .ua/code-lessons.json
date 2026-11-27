@@ -1,0 +1,432 @@
+{
+    "version":  1,
+    "generatedAt":  "2026-11-27T14:22:50.0948078Z",
+    "files":  {
+                  ".github/workflows/smoke.yml":  {
+                                                      "overview":  "GitHub Actions workflow that runs on push to main and on pull requests: serves the repository as a static site on port 5599 and asserts index.html returns HTTP 200, sets up Node.js 20 with Playwright chromium (runner-only), and runs the smoke test suite scripts/smoke.test.js.",
+                                                      "sections":  [
+
+                                                                   ],
+                                                      "tourOrder":  10
+                                                  },
+                  ".github/workflows/supabase-keepalive.yml":  {
+                                                                   "overview":  "Manual-only (workflow_dispatch) GitHub Actions workflow that POSTs to the public Supabase keepalive Edge Function to prevent free-tier project pausing. It is a backup to the external cron primary trigger documented in KEEPALIVE.md, not a scheduled workflow.",
+                                                                   "sections":  [
+
+                                                                                ],
+                                                                   "tourOrder":  10
+                                                               },
+                  "supabase/migrations/20261114094748_classcraft_init_schema_v2.sql":  {
+                                                                                           "overview":  "Teaching-module (modul ajar / RPP) table: per-guru, per-rombel metadata (mapel, semester, model) and a JSONB konten payload. Extended later with tingkat, tahun_ajaran and updated_at columns.",
+                                                                                           "sections":  [
+
+                                                                                                        ]
+                                                                                       },
+                  "supabase/migrations/20261114094910_classcraft_add_modul_ajar_rombel_index.sql":  {
+                                                                                                        "overview":  "Adds the helper index idx_modul_ajar_rombel on modul_ajar(rombel_id) to speed up per-class retrieval of teaching modules.",
+                                                                                                        "sections":  [
+
+                                                                                                                     ]
+                                                                                                    },
+                  "supabase/migrations/20261114095259_classcraft_hardening_auth_rls.sql":  {
+                                                                                               "overview":  "guru table after the auth hardening migration: gains the guru_id_auth_fkey FK linking guru.id to auth.users.id ON DELETE CASCADE so deleting the Auth account cascades to the profile row.",
+                                                                                               "sections":  [
+
+                                                                                                            ]
+                                                                                           },
+                  "supabase/migrations/20261114095442_classcraft_fix_auth_token_columns.sql":  {
+                                                                                                   "overview":  "Fixes GoTrue login failures by coalescing NULL auth.users token columns (confirmation, recovery, email change, phone change, reauthentication) to empty strings for classcraft.local accounts and updating admin_create_guru to always populate them.",
+                                                                                                   "sections":  [
+
+                                                                                                                ]
+                                                                                               },
+                  "supabase/migrations/20261114095509_classcraft_drop_password_hash_column.sql":  {
+                                                                                                      "overview":  "guru table after dropping the unused password_hash column; authentication is delegated entirely to Supabase Auth.",
+                                                                                                      "sections":  [
+
+                                                                                                                   ]
+                                                                                                  },
+                  "supabase/migrations/20261114095607_classcraft_revoke_is_admin_from_anon.sql":  {
+                                                                                                      "overview":  "Restricts public.is_admin() to authenticated users: revokes execute from anon/public and re-grants it only to authenticated.",
+                                                                                                      "sections":  [
+
+                                                                                                                   ]
+                                                                                                  },
+                  "supabase/migrations/20261115024215_classcraft_add_jurnal_presensi_paket_soal.sql":  {
+                                                                                                           "overview":  "Assessment package table (jenis_asesmen, tingkat, alokasi_waktu, daftar_soal JSONB) for Sumatif assessments. Later extended with kode_paket, acak_soal/acak_opsi, komposisi, status (draft/final) and snapshot, and linked to bank_soal via the paket_soal_butir pivot.",
+                                                                                                           "sections":  [
+
+                                                                                                                        ]
+                                                                                                       },
+                  "supabase/migrations/20261115024237_classcraft_drop_legacy_jurnal_policies.sql":  {
+                                                                                                        "overview":  "Drops the legacy read_jurnal/write_jurnal policies on jurnal_mengajar (created outside the migration system) so they do not duplicate the new read_jurnal_mengajar/write_jurnal_mengajar policies; a no-op on fresh databases.",
+                                                                                                        "sections":  [
+
+                                                                                                                     ]
+                                                                                                    },
+                  "supabase/migrations/20261115024706_classcraft_dedup_and_fk_hardening.sql":  {
+                                                                                                   "overview":  "presensi after FK hardening: orphaned NULL guru_id rows deleted, guru_id set NOT NULL, and presensi_guru_id_fkey re-created as ON DELETE RESTRICT so attendance history cannot be silently detached from the guru who recorded it.",
+                                                                                                   "sections":  [
+
+                                                                                                                ]
+                                                                                               },
+                  "supabase/migrations/20261116113815_classcraft_rombel_ta_status_siswa.sql":  {
+                                                                                                   "overview":  "siswa after Stage 1: adds status (aktif/lulus/pindah/berhenti) with a check constraint, tanggal_keluar and keterangan, makes rombel_id nullable (graduated/moved students leave the class), and enforces global NISN uniqueness.",
+                                                                                                   "sections":  [
+
+                                                                                                                ]
+                                                                                               },
+                  "supabase/migrations/20261116114405_classcraft_anggota_rombel.sql":  {
+                                                                                           "overview":  "Student placement history: one row per (siswa_id, tahun_ajaran) recording the rombel, tanggal_masuk, tanggal_keluar and keterangan. Backfilled from siswa.rombel_id on creation; RLS read for authenticated, admin-only write.",
+                                                                                           "sections":  [
+
+                                                                                                        ]
+                                                                                       },
+                  "supabase/migrations/20261116114532_classcraft_drop_siswa_rombel_id.sql":  {
+                                                                                                 "overview":  "siswa after Stage 2 follow-up: drops siswa.rombel_id (and idx_siswa_rombel); current and historical placements are read from anggota_rombel instead.",
+                                                                                                 "sections":  [
+
+                                                                                                              ]
+                                                                                             },
+                  "supabase/migrations/20261116115205_classcraft_anggota_rombel_ta_fk.sql":  {
+                                                                                                 "overview":  "anggota_rombel after the Stage 3 FK hardening: the plain rombel_id FK is replaced by the composite FK (rombel_id, tahun_ajaran) â†’ rombel(id, tahun_ajaran) ON UPDATE CASCADE ON DELETE RESTRICT, preventing placement years from drifting away from the class year.",
+                                                                                                 "sections":  [
+
+                                                                                                              ]
+                                                                                             },
+                  "supabase/migrations/20261116115247_classcraft_admin_naik_kelas_dan_hapus_guru.sql":  {
+                                                                                                            "overview":  "Stage 3 admin RPCs (SECURITY DEFINER, admin-gated): admin_naik_kelas performs mass promotion with per-student exceptions (naik/tinggal/lulus/pindah/berhenti), closing placements in the origin year and opening new ones in the target year; admin_delete_guru deletes a guru together with their Auth account, refusing self-deletion and admin-account deletion and protecting attendance history.",
+                                                                                                            "sections":  [
+
+                                                                                                                         ],
+                                                                                                            "tourOrder":  9
+                                                                                                        },
+                  "supabase/migrations/20261116115330_classcraft_set_ta_rombel_per_tingkat.sql":  {
+                                                                                                      "overview":  "Stage 3 data fix: assigns example per-tingkat tahun ajaran (Kelas 9 â†’ 2024/2025 archive, Kelas 7 â†’ 2026/2027 current); changes propagate to anggota_rombel through the composite FK ON UPDATE CASCADE.",
+                                                                                                      "sections":  [
+
+                                                                                                                   ]
+                                                                                                  },
+                  "supabase/migrations/20261116120305_classcraft_fix_naik_kelas_aktifkan.sql":  {
+                                                                                                    "overview":  "Fixes admin_naik_kelas for Supabase\u0027s safeupdate extension: the p_aktifkan branch UPDATE on public.sekolah now carries a WHERE id IS NOT NULL clause instead of an unqualified update.",
+                                                                                                    "sections":  [
+
+                                                                                                                 ]
+                                                                                                },
+                  "supabase/migrations/20261116122338_classcraft_rombel_ta_2026_2027.sql":  {
+                                                                                                "overview":  "Stage 3 revision: reverts the per-tingkat tahun ajaran split and resets every rombel (Kelas 7/8/9) to the active tahun ajaran 2026/2027; propagates to anggota_rombel via the composite FK ON UPDATE CASCADE.",
+                                                                                                "sections":  [
+
+                                                                                                             ]
+                                                                                            },
+                  "supabase/migrations/20261116122347_classcraft_semester_otomatis_naik_kelas.sql":  {
+                                                                                                         "overview":  "Stage 3 revision: derives the semester automatically from the calendar month (Janâ€“Jun â†’ Genap, Julâ€“Des â†’ Ganjil) for the p_aktifkan branch of admin_naik_kelas and reports it in the returned JSON.",
+                                                                                                         "sections":  [
+
+                                                                                                                      ]
+                                                                                                     },
+                  "supabase/migrations/20261117140811_classcraft_bank_soal.sql":  {
+                                                                                      "overview":  "paket_soal after extension: adds kode_paket, acak_soal/acak_opsi flags, komposisi JSONB, status (draft/final, enforced by paket_soal_status_check) and snapshot JSONB for frozen exam packages.",
+                                                                                      "sections":  [
+
+                                                                                                   ]
+                                                                                  },
+                  "supabase/migrations/20261117140916_classcraft_bank_soal_check_status.sql":  {
+                                                                                                   "overview":  "paket_soal with its status CHECK constraint enforced: status must be \u0027draft\u0027 or \u0027final\u0027.",
+                                                                                                   "sections":  [
+
+                                                                                                                ]
+                                                                                               },
+                  "supabase/migrations/20261117143248_classcraft_bank_soal_versi_riwayat.sql":  {
+                                                                                                    "overview":  "bank_soal after the versioning migration: adds versi int (default 1) and riwayat jsonb (default empty array) to support question version history.",
+                                                                                                    "sections":  [
+
+                                                                                                                 ]
+                                                                                                },
+                  "supabase/migrations/20261117163002_classcraft_modul_ajar_rls.sql":  {
+                                                                                           "overview":  "Replaces the blanket write_modul policy on modul_ajar with an owner-or-admin policy (guru_id = auth.uid() or public.is_admin()).",
+                                                                                           "sections":  [
+
+                                                                                                        ]
+                                                                                       },
+                  "supabase/migrations/20261117164048_classcraft_read_rls_restrict.sql":  {
+                                                                                              "overview":  "Restricts the SELECT policies on jurnal_mengajar, presensi, bank_soal, modul_ajar, paket_soal and paket_soal_butir from blanket authenticated reads to owner-or-admin reads (paket_soal_butir via the parent paket_soal owner).",
+                                                                                              "sections":  [
+
+                                                                                                           ],
+                                                                                              "tourOrder":  9
+                                                                                          },
+                  "supabase/migrations/20261117164302_classcraft_storage_assets_bucket.sql":  {
+                                                                                                  "overview":  "Creates the public sekolah-assets storage bucket for school letterhead/signature images and adds authenticated read/insert/update/delete policies on storage.objects scoped to that bucket.",
+                                                                                                  "sections":  [
+
+                                                                                                               ]
+                                                                                              },
+                  "supabase/migrations/20261117164514_classcraft_presensi_guru_index.sql":  {
+                                                                                                "overview":  "Adds idx_presensi_guru on presensi(guru_id) to index the guru FK now that ownership checks (and the NOT NULL FK) rely on it.",
+                                                                                                "sections":  [
+
+                                                                                                             ]
+                                                                                            },
+                  "supabase/migrations/20261117170000_classcraft_keepalive_fn.sql":  {
+                                                                                         "overview":  "Creates a SECURITY DEFINER keepalive() RPC returning 1, revoked from public and granted to anon and authenticated, used to ping the database and prevent free-tier project suspension.",
+                                                                                         "sections":  [
+
+                                                                                                      ]
+                                                                                     },
+                  "supabase/migrations/20261117173918_classcraft_validation_checks.sql":  {
+                                                                                              "overview":  "paket_soal_butir after the validation migration: urutan must be \u003e= 0 and skor_override, when set, must be between 0 and 100.",
+                                                                                              "sections":  [
+
+                                                                                                           ]
+                                                                                          },
+                  "supabase/migrations/20261117174026_classcraft_system_monitor.sql":  {
+                                                                                           "overview":  "Health-check log table with checked_at, status (ok/error) and detail columns; row level security enabled, readable only by admins.",
+                                                                                           "sections":  [
+
+                                                                                                        ]
+                                                                                       },
+                  "supabase/migrations/20261117174206_classcraft_auto_backup_setup.sql":  {
+                                                                                              "overview":  "Key/value secrets table (key primary key, value) for application automation; RLS enabled with an admin-only SELECT policy and seeded with a random cron_backup secret.",
+                                                                                              "sections":  [
+
+                                                                                                           ]
+                                                                                          },
+                  "KEEPALIVE.md":  {
+                                       "overview":  "Documents how the ClassCraft SMP Supabase free-tier project avoids auto-pause: a public keepalive Edge Function pinged on a schedule (external cron recommended, manual GitHub Action as fallback), with verification and troubleshooting.",
+                                       "sections":  [
+
+                                                    ],
+                                       "tourOrder":  11
+                                   },
+                  "MIGRATION_GUIDE.md":  {
+                                             "overview":  "Step-by-step runbook for safely applying schema/RLS/function changes to the production Supabase project: backup first, prepare and review the migration, apply via apply_migration, verify, and post-apply checks.",
+                                             "sections":  [
+
+                                                          ],
+                                             "tourOrder":  11
+                                         },
+                  "RESTORE.md":  {
+                                     "overview":  "Restore runbook for a full ClassCraft backup JSON into a new Supabase project: recreates Auth users via the restore-auth-users Edge Function, re-uploads storage files, restores all tables, and lists post-restore verification steps.",
+                                     "sections":  [
+
+                                                  ],
+                                     "tourOrder":  11
+                                 },
+                  "admin-backup.html":  {
+                                            "overview":  "Admin disaster-recovery page: download a full JSON backup (all tables + sekolah-assets storage files), monitor external-cron backup/keepalive health, restore a backup (re-creating Auth users via Edge Function), and a danger-zone wipe of all application data.",
+                                            "sections":  [
+
+                                                         ],
+                                            "tourOrder":  6
+                                        },
+                  "admin-guru.html":  {
+                                          "overview":  "Admin page to manage teacher accounts: CSV mass-upload, manual add, password reset, delete, and Excel export of the kepegawaian (staffing) table.",
+                                          "sections":  [
+
+                                                       ],
+                                          "tourOrder":  6
+                                      },
+                  "admin-kelas.html":  {
+                                           "overview":  "Admin page to manage rombel (classes) and students per academic year, with read-only archive mode for past TA and a \"Kenaikan Kelas\" (class promotion) wizard that moves/promotes/graduates students between TAs.",
+                                           "sections":  [
+
+                                                        ],
+                                           "tourOrder":  6
+                                       },
+                  "admin-profil.html":  {
+                                            "overview":  "Admin page for the school profile and academic settings: name, NPSN, headmaster identity, KOP letterhead and signature image uploads (stored in sekolah table / storage), and the active academic year (semester auto-derived from the date).",
+                                            "sections":  [
+
+                                                         ],
+                                            "tourOrder":  6
+                                        },
+                  "guru-absensi.html":  {
+                                            "overview":  "Teacher attendance page: per-class, per-date student presence entry (H/S/I/A radio buttons) with a semester/monthly recapitulation view (printed with KOP letterhead and TTD blocks) and an archive (read-only) mode for past academic years.",
+                                            "sections":  [
+
+                                                         ],
+                                            "tourOrder":  4
+                                        },
+                  "guru-dashboard.html":  {
+                                              "overview":  "Teacher home dashboard showing the teacher profile (name, mapel, NIP, pangkat/gol) and a self-service password change form; role-guarded to guru sessions.",
+                                              "sections":  [
+
+                                                           ],
+                                              "tourOrder":  4
+                                          },
+                  "guru-jurnal.html":  {
+                                           "overview":  "Teacher daily teaching journal (jurnal mengajar) with attendance auto-pull from the presensi table, edit-in-place history per TA/semester (archive mode hides the form), and a printable supervisory report (KOP, identity, chronological table, TTD).",
+                                           "sections":  [
+
+                                                        ],
+                                           "tourOrder":  4
+                                       },
+                  "guru-rpp.html":  {
+                                        "overview":  "Teacher tool that parses pasted Capaian Pembelajaran (CP) text to auto-generate ATP (Alur Tujuan Pembelajaran) tables and full Modul Ajar/RPP documents, with save/load of generated documents to the modul_ajar table.",
+                                        "sections":  [
+
+                                                     ],
+                                        "tourOrder":  4
+                                    },
+                  "guru-soal.html":  {
+                                         "overview":  "Teacher question-bank and exam-assembly page: item editor (PG/uraian), reusable bank_soal with versioning history and live paket sync, printable kisi-kisi/naskah/kunci-jawaban generators, Paket A/B randomized printing, LJK answer sheet printing, and Word/Excel import of items.",
+                                         "sections":  [
+
+                                                      ],
+                                         "tourOrder":  5
+                                     },
+                  "index.html":  {
+                                     "overview":  "Main login page (entry point) for ClassCraft SMP: authenticates against Supabase via the CC global (assets/supabase-config.js + assets/app-data.js) and routes by role (admin/guru) on success.",
+                                     "sections":  [
+
+                                                  ],
+                                     "tourOrder":  1
+                                 },
+                  "login.html":  {
+                                     "overview":  "Legacy login alias that immediately redirects (meta refresh + window.location.replace) to index.html, the actual login page.",
+                                     "sections":  [
+
+                                                  ],
+                                     "tourOrder":  2
+                                 },
+                  "supabase/README.md":  {
+                                             "overview":  "Supabase directory guide for ClassCraft SMP: project ref (dfmzgyxrdifzlogjxuwi, ap-southeast-1), folder layout, an 18-entry migration history kept in lockstep with supabase_migrations.schema_migrations, Supabase GitHub Integration setup steps, and local CLI workflow.",
+                                             "sections":  [
+
+                                                          ],
+                                             "tourOrder":  1
+                                         },
+                  "supabase/config.toml":  {
+                                               "overview":  "Supabase CLI / GitHub Branching configuration for the ClassCraft project (project_id dfmzgyxrdifzlogjxuwi): local API on 54321 (public + graphql_public schemas, max_rows 1000), Postgres 17 on 54322, migrations enabled, Studio on 54323.",
+                                               "sections":  [
+
+                                                            ]
+                                           },
+                  "supabase/schema.sql":  {
+                                              "overview":  "Private Supabase Storage bucket for automated database backups; created alongside sekolah-assets and intentionally not public.",
+                                              "sections":  [
+
+                                                           ]
+                                          },
+                  ".gitignore":  {
+                                     "overview":  "Git ignore rules excluding local agent/editor configuration (.opencode/), OS artifacts (Thumbs.db, .DS_Store), editor settings (.vscode/, .idea/), and log/tmp files from version control.",
+                                     "sections":  [
+
+                                                  ]
+                                 },
+                  ".opencode/opencode.json":  {
+                                                  "overview":  "OpenCode agent configuration for this project: pins $schema to opencode.ai/config.json and registers a remote Supabase MCP server (project_ref dfmzgyxrdifzlogjxuwi) exposing docs, database, debugging, development, functions, branching, feedback, and notebooks features.",
+                                                  "sections":  [
+
+                                                               ]
+                                              },
+                  "assets/app-data.js":  {
+                                             "overview":  "Core shared data layer (IIFE exposing window.CC) routing all app data access through Supabase when configured (via assets/supabase-config.js + vendored supabase-js), with automatic localStorage offline fallback; handles auth (login, password change/reset), school profile, guru/admin users, rombel/siswa rosters, student status, bulk grade promotion (naik kelas), and F4 document print plus Word/Excel export.",
+                                             "sections":  [
+
+                                                          ],
+                                             "tourOrder":  3
+                                         },
+                  "assets/supabase-config.js":  {
+                                                    "overview":  "Sets window.CC_CONFIG with the Supabase project URL and publishable anon key (project dfmzgyxrdifzlogjxuwi); assets/app-data.js reads it to enable online mode, otherwise the app silently runs in localStorage offline mode.",
+                                                    "sections":  [
+
+                                                                 ],
+                                                    "tourOrder":  2
+                                                },
+                  "assets/vendor/fontawesome/all.min.css":  {
+                                                                "overview":  "Vendored third-party Font Awesome Free 6.0.0 stylesheet (minified) defining the icon classes used across all pages; @font-face rules load the icon fonts from ../webfonts (woff2 preferred, ttf fallback).",
+                                                                "sections":  [
+
+                                                                             ]
+                                                            },
+                  "assets/vendor/mammoth.browser.min.js":  {
+                                                               "overview":  "Vendored third-party Mammoth.js browser bundle (minified UMD) for converting .docx documents to HTML/raw text; lazy-loaded by guru-soal.html to import Word question banks.",
+                                                               "sections":  [
+
+                                                                            ],
+                                                               "tourOrder":  5
+                                                           },
+                  "assets/vendor/supabase-js.min.js":  {
+                                                           "overview":  "Vendored Supabase JS v2.119.0 UMD browser bundle (already minified upstream); provides window.supabase used by assets/app-data.js for Auth and Postgres/RPC access with Row Level Security enforced server-side.",
+                                                           "sections":  [
+
+                                                                        ]
+                                                       },
+                  "assets/vendor/tailwind-play.js":  {
+                                                         "overview":  "Vendored Tailwind CSS Play-style browser compiler (minified); compiles Tailwind utility classes at runtime, loaded by every app page and by the F4 print window generated by printArea in assets/app-data.js.",
+                                                         "sections":  [
+
+                                                                      ]
+                                                     },
+                  "assets/vendor/webfonts/fa-brands-400.ttf":  {
+                                                                   "overview":  "Vendored Font Awesome Free brand-icons webfont binary (TrueType); fallback for fa-brands-400.woff2 loaded by assets/vendor/fontawesome/all.min.css.",
+                                                                   "sections":  [
+
+                                                                                ]
+                                                               },
+                  "assets/vendor/webfonts/fa-brands-400.woff2":  {
+                                                                     "overview":  "Vendored Font Awesome Free brand-icons webfont binary (WOFF2); preferred format loaded by assets/vendor/fontawesome/all.min.css via @font-face.",
+                                                                     "sections":  [
+
+                                                                                  ]
+                                                                 },
+                  "assets/vendor/webfonts/fa-regular-400.ttf":  {
+                                                                    "overview":  "Vendored Font Awesome Free regular-style icons webfont binary (TrueType); fallback for fa-regular-400.woff2 loaded by assets/vendor/fontawesome/all.min.css.",
+                                                                    "sections":  [
+
+                                                                                 ]
+                                                                },
+                  "assets/vendor/webfonts/fa-regular-400.woff2":  {
+                                                                      "overview":  "Vendored Font Awesome Free regular-style icons webfont binary (WOFF2); preferred format loaded by assets/vendor/fontawesome/all.min.css via @font-face.",
+                                                                      "sections":  [
+
+                                                                                   ]
+                                                                  },
+                  "assets/vendor/webfonts/fa-solid-900.ttf":  {
+                                                                  "overview":  "Vendored Font Awesome Free solid-style icons webfont binary (TrueType); fallback for fa-solid-900.woff2 loaded by assets/vendor/fontawesome/all.min.css.",
+                                                                  "sections":  [
+
+                                                                               ]
+                                                              },
+                  "assets/vendor/webfonts/fa-solid-900.woff2":  {
+                                                                    "overview":  "Vendored Font Awesome Free solid-style icons webfont binary (WOFF2); preferred format loaded by assets/vendor/fontawesome/all.min.css via @font-face.",
+                                                                    "sections":  [
+
+                                                                                 ]
+                                                                },
+                  "assets/vendor/webfonts/fa-v4compatibility.ttf":  {
+                                                                        "overview":  "Vendored Font Awesome v4 compatibility shim webfont binary (TrueType); maps legacy v4 icon names to v6 glyphs, fallback for fa-v4compatibility.woff2.",
+                                                                        "sections":  [
+
+                                                                                     ]
+                                                                    },
+                  "assets/vendor/webfonts/fa-v4compatibility.woff2":  {
+                                                                          "overview":  "Vendored Font Awesome v4 compatibility shim webfont binary (WOFF2); maps legacy v4 icon names to v6 glyphs, loaded by assets/vendor/fontawesome/all.min.css.",
+                                                                          "sections":  [
+
+                                                                                       ]
+                                                                      },
+                  "assets/vendor/xlsx.full.min.js":  {
+                                                         "overview":  "Vendored SheetJS xlsx.js full build (minified, with codepage data v1.15.0) for reading/writing .xlsx/.xls files in the browser; lazy-loaded by guru-soal.html to import Excel question banks.",
+                                                         "sections":  [
+
+                                                                      ],
+                                                         "tourOrder":  5
+                                                     },
+                  "scripts/smoke.test.js":  {
+                                                "overview":  "Playwright (headless Chromium) smoke test run in CI (GitHub Actions): navigates to all 11 app pages served at http://127.0.0.1:5599 and fails with exit code 1 on any console error or page error; catches broken deploys and runtime regressions across the whole app surface.",
+                                                "sections":  [
+
+                                                             ],
+                                                "tourOrder":  10
+                                            },
+                  "supabase/.gitignore":  {
+                                              "overview":  "Git ignore rules for the supabase/ directory excluding Supabase CLI temporary artifacts (.branches, .temp) and environment files (.env, .env.*) from version control.",
+                                              "sections":  [
+
+                                                           ]
+                                          }
+              }
+}

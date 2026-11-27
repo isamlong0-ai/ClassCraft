@@ -285,7 +285,15 @@ alter table public.anggota_rombel add constraint anggota_rombel_rombel_ta_fkey
 -- -------------------------------------------------------------
 -- Fungsi bantu: apakah user yang login berperan admin?
 -- -------------------------------------------------------------
-create or replace function public.is_admin()
+-- -------------------------------------------------------------
+-- Fungsi admin disimpan di schema privat `admin_ops` (SECURITY DEFINER,
+-- tidak terekspos via REST); public berisi wrapper SECURITY INVOKER.
+-- -------------------------------------------------------------
+create schema if not exists admin_ops;
+grant usage on schema admin_ops to authenticated;
+
+-- Fungsi admin (SECURITY DEFINER) di schema privat
+CREATE OR REPLACE FUNCTION admin_ops.is_admin()
 returns boolean
 language sql stable security definer
 set search_path = public, auth
@@ -299,7 +307,7 @@ $$;
 -- -------------------------------------------------------------
 -- RPC admin: buat guru (sekaligus user Auth)
 -- -------------------------------------------------------------
-create or replace function public.admin_create_guru(
+CREATE OR REPLACE FUNCTION admin_ops.admin_create_guru(
     p_username text, p_password text, p_role text default 'guru',
     p_nama text default '', p_mapel text default '', p_pangkat text default '-', p_gol text default '-'
 )
@@ -309,7 +317,7 @@ set search_path = public, auth, extensions
 as $$
 declare v_id uuid; v_email text;
 begin
-    if not public.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
+    if not admin_ops.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
     v_id := gen_random_uuid();
     v_email := lower(p_username) || '@classcraft.local';
     insert into auth.users (
@@ -342,13 +350,13 @@ end $$;
 -- -------------------------------------------------------------
 -- RPC admin: reset password guru (update auth.users)
 -- -------------------------------------------------------------
-create or replace function public.admin_reset_guru_password(p_username text, p_password text)
+CREATE OR REPLACE FUNCTION admin_ops.admin_reset_guru_password(p_username text, p_password text)
 returns void
 language plpgsql security definer
 set search_path = public, auth, extensions
 as $$
 begin
-    if not public.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
+    if not admin_ops.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
     update auth.users u
        set encrypted_password = crypt(p_password, gen_salt('bf')), updated_at = now()
       from public.guru g
@@ -360,7 +368,7 @@ end $$;
 -- Default: tingkat+1 (mis. 7-A -> 8-A); Kelas 9 -> lulus.
 -- Pengecualian per siswa: naik/tinggal/lulus/pindah/berhenti.
 -- -------------------------------------------------------------
-create or replace function public.admin_naik_kelas(
+CREATE OR REPLACE FUNCTION admin_ops.admin_naik_kelas(
     p_dari_ta      text,
     p_ke_ta        text,
     p_pengecualian jsonb default '{}'::jsonb,
@@ -384,7 +392,7 @@ declare
     v_semester text := case when extract(month from current_date) <= 6 then 'Genap' else 'Ganjil' end;
     v_naik int := 0; v_tinggal int := 0; v_lulus int := 0; v_pindah int := 0; v_berhenti int := 0;
 begin
-    if not public.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
+    if not admin_ops.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
     if coalesce(p_dari_ta, '') = '' or coalesce(p_ke_ta, '') = '' then
         raise exception 'Tahun ajaran asal dan tujuan wajib diisi';
     end if;
@@ -466,7 +474,7 @@ end $$;
 -- RPC admin: hapus guru beserta akun Auth-nya
 -- Tolak: admin, akun sendiri, atau guru yang punya catatan presensi.
 -- -------------------------------------------------------------
-create or replace function public.admin_delete_guru(p_username text)
+CREATE OR REPLACE FUNCTION admin_ops.admin_delete_guru(p_username text)
 returns void
 language plpgsql security definer
 set search_path = public, auth
@@ -476,7 +484,7 @@ declare
     v_role text;
     v_presensi int;
 begin
-    if not public.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
+    if not admin_ops.is_admin() then raise exception 'Akses ditolak: khusus admin'; end if;
 
     select id, role into v_id, v_role from public.guru where username = p_username;
     if v_id is null then raise exception 'Guru dengan NIP % tidak ditemukan', p_username; end if;
@@ -501,7 +509,51 @@ grant execute on function public.admin_create_guru(text, text, text, text, text,
 grant execute on function public.admin_reset_guru_password(text, text) to authenticated;
 grant execute on function public.admin_naik_kelas(text, text, jsonb, boolean) to authenticated;
 grant execute on function public.admin_delete_guru(text) to authenticated;
+grant execute on function admin_ops.is_admin() to authenticated;
+-- Public wrappers (SECURITY INVOKER) â€” RPC klien tetap sama
+create or replace function public.is_admin()
+returns boolean language sql stable security invoker set search_path = public, admin_ops
+as $$ select admin_ops.is_admin() $$;
+
+create or replace function public.admin_create_guru(
+  p_username text, p_password text, p_role text default 'guru',
+  p_nama text default '', p_mapel text default '', p_pangkat text default '-', p_gol text default '-'
+)
+returns table (id uuid, username text, role text, nama text, mapel text, pangkat text, gol text)
+language plpgsql security invoker set search_path = public, admin_ops
+as $$
+begin
+  return query select * from admin_ops.admin_create_guru(p_username, p_password, p_role, p_nama, p_mapel, p_pangkat, p_gol);
+end $$;
+
+create or replace function public.admin_reset_guru_password(p_username text, p_password text)
+returns void language plpgsql security invoker set search_path = public, admin_ops
+as $$ begin perform admin_ops.admin_reset_guru_password(p_username, p_password); end $$;
+
+create or replace function public.admin_naik_kelas(
+  p_dari_ta text, p_ke_ta text,
+  p_pengecualian jsonb default '{}'::jsonb, p_aktifkan boolean default true
+)
+returns jsonb language plpgsql security invoker set search_path = public, admin_ops
+as $$ begin return admin_ops.admin_naik_kelas(p_dari_ta, p_ke_ta, p_pengecualian, p_aktifkan); end $$;
+
+create or replace function public.admin_delete_guru(p_username text)
+returns void language plpgsql security invoker set search_path = public, admin_ops
+as $$ begin perform admin_ops.admin_delete_guru(p_username); end $$;
+
+revoke all on all functions in schema admin_ops from public;
+grant execute on all functions in schema admin_ops to authenticated;
+
+revoke all on function public.is_admin() from public, anon;
+revoke all on function public.admin_create_guru(text, text, text, text, text, text, text) from public, anon;
+revoke all on function public.admin_reset_guru_password(text, text) from public, anon;
+revoke all on function public.admin_naik_kelas(text, text, jsonb, boolean) from public, anon;
+revoke all on function public.admin_delete_guru(text) from public, anon;
 grant execute on function public.is_admin() to authenticated;
+grant execute on function public.admin_create_guru(text, text, text, text, text, text, text) to authenticated;
+grant execute on function public.admin_reset_guru_password(text, text) to authenticated;
+grant execute on function public.admin_naik_kelas(text, text, jsonb, boolean) to authenticated;
+grant execute on function public.admin_delete_guru(text) to authenticated;
 
 -- -------------------------------------------------------------
 -- Trigger: perbarui updated_at otomatis (modul jurnal/presensi/paket soal)

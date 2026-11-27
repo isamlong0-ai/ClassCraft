@@ -13,3 +13,6 @@ Desktop.ini
 # Log & berkas sementara
 *.log
 *.tmp
+
+# Artifact scratch /understand (peta akhir tetap disimpan di repo)
+.ua/.trash-*/

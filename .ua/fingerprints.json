@@ -1,0 +1,676 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "970dfe5265e6065074d5183eeceda48fe7467bdd",
+  "generatedAt": "2026-11-27T14:27:45.232Z",
+  "files": {
+    ".github/workflows/smoke.yml": {
+      "filePath": ".github/workflows/smoke.yml",
+      "contentHash": "58635e530a35e0bf814405d7d53d72220ab6f6031a98bb19746992c42b4b3d22",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/supabase-keepalive.yml": {
+      "filePath": ".github/workflows/supabase-keepalive.yml",
+      "contentHash": "8fc6f4bb8bd0f987b3812e25f6449042e32c6272d43f04f4fdbd77adf350c023",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    ".gitignore": {
+      "filePath": ".gitignore",
+      "contentHash": "3e9b486a0c7a40fa6756b030344db9bdfcaad178aae581ae8005e33b1e20c453",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    ".opencode/opencode.json": {
+      "filePath": ".opencode/opencode.json",
+      "contentHash": "2321c3b096ae24e5579f6bf1f2cd30b57e7bf99414ba5217ff291c84e4f9b733",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "KEEPALIVE.md": {
+      "filePath": "KEEPALIVE.md",
+      "contentHash": "1fa6755a16a0dba203294e035f4ac8accfb6a908ee1bdb01404a642d3b6653fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 43,
+      "hasStructuralAnalysis": false
+    },
+    "MIGRATION_GUIDE.md": {
+      "filePath": "MIGRATION_GUIDE.md",
+      "contentHash": "5da3e5aa8d74633fef380eb74dea70a250473a2f32c8aef7bc2424b656d4c24f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "RESTORE.md": {
+      "filePath": "RESTORE.md",
+      "contentHash": "6060a6b7c743ae86c30864e055ac8fe549cc52d7f68019929fd1e88f06cb0088",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "admin-backup.html": {
+      "filePath": "admin-backup.html",
+      "contentHash": "3d43e058277580809493ad0f2d1caa14ee8b52c29d64d9670f60a1fc33387251",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 484,
+      "hasStructuralAnalysis": false
+    },
+    "admin-guru.html": {
+      "filePath": "admin-guru.html",
+      "contentHash": "8d4ae7d328da18cfda5843b43dbccb1b8e909913ab42bd9c6143aa02a67d3165",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 248,
+      "hasStructuralAnalysis": false
+    },
+    "admin-kelas.html": {
+      "filePath": "admin-kelas.html",
+      "contentHash": "9c7232e70ca95d43b08b28c9d32a074e61c7272daf1719eb6583c3d82dc2e704",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 588,
+      "hasStructuralAnalysis": false
+    },
+    "admin-profil.html": {
+      "filePath": "admin-profil.html",
+      "contentHash": "8817f3a9a817b66df2122e6dc465f8582b8a6ae67f18832c9bcec134d54ee46c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 194,
+      "hasStructuralAnalysis": false
+    },
+    "assets/app-data.js": {
+      "filePath": "assets/app-data.js",
+      "contentHash": "23fae48c7cdde5e85a8243e0c177707b4fae535730e42771d291c36b7257831a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 792,
+      "hasStructuralAnalysis": true
+    },
+    "assets/supabase-config.js": {
+      "filePath": "assets/supabase-config.js",
+      "contentHash": "0f721b28d1872be8e5801473b7f20118a5e82c6dacb74c785eb0295b14615323",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "assets/vendor/fontawesome/all.min.css": {
+      "filePath": "assets/vendor/fontawesome/all.min.css",
+      "contentHash": "8d321d88cb97fdedc3189506c25de9292c6e73a60ebaab496243346c6404480e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/mammoth.browser.min.js": {
+      "filePath": "assets/vendor/mammoth.browser.min.js",
+      "contentHash": "596ef52239e52d8ee3cee10b2ee4a72596abf900d0e4f468593f956e9f1809b0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "assets/vendor/supabase-js.min.js": {
+      "filePath": "assets/vendor/supabase-js.min.js",
+      "contentHash": "71e670ca67ad5df7fe3d919f119f30267b44df80df27ac3ac63254a0ba2319df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "assets/vendor/tailwind-play.js": {
+      "filePath": "assets/vendor/tailwind-play.js",
+      "contentHash": "176e894661aa9cdc9a5cba6c720044cbbf7b8bd80d1c9a142a7c24b1b6c50d15",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "assets/vendor/webfonts/fa-brands-400.ttf": {
+      "filePath": "assets/vendor/webfonts/fa-brands-400.ttf",
+      "contentHash": "801c1346a94c877450fc0b04ded33210c38c87ec69a7c9735c469ff1c89620e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2339,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-brands-400.woff2": {
+      "filePath": "assets/vendor/webfonts/fa-brands-400.woff2",
+      "contentHash": "9fc9abb6eec59312cfb98add2c6ea80820e6fd42c07a10888e0b973bfc00e2eb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 407,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-regular-400.ttf": {
+      "filePath": "assets/vendor/webfonts/fa-regular-400.ttf",
+      "contentHash": "051ca282a63b79d06ed46a64c48f3b7920725530162b93cedee99c570a04927a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 429,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-regular-400.woff2": {
+      "filePath": "assets/vendor/webfonts/fa-regular-400.woff2",
+      "contentHash": "30817cb4662444afbdd9fd07fd93633626b1691342b68fe6b4cac7caaae76d43",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-solid-900.ttf": {
+      "filePath": "assets/vendor/webfonts/fa-solid-900.ttf",
+      "contentHash": "d590adc385f5323f1085029072cec2f2569d05e048608db548f0fccdb1819a54",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3815,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-solid-900.woff2": {
+      "filePath": "assets/vendor/webfonts/fa-solid-900.woff2",
+      "contentHash": "f4012b54511901d2fa4e8caee571d634ff93d70f2076f5ddcc5494cfe136b926",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 478,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-v4compatibility.ttf": {
+      "filePath": "assets/vendor/webfonts/fa-v4compatibility.ttf",
+      "contentHash": "1c30724cb9cc218ed6f49a8c6cd88c0b16a5263410134316e1d8758547c6ad44",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 168,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/webfonts/fa-v4compatibility.woff2": {
+      "filePath": "assets/vendor/webfonts/fa-v4compatibility.woff2",
+      "contentHash": "ba86eeb4cf7021c17bb76552a5ca92fd47270ca2305a969561a959c6e8caf4b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "assets/vendor/xlsx.full.min.js": {
+      "filePath": "assets/vendor/xlsx.full.min.js",
+      "contentHash": "c9506197caf809a075b6dee1da0d36fb19da7158ffe8a88e7b0c96c5d8623c99",
+      "functions": [
+        {
+          "name": "make_xlsx_lib",
+          "params": [
+            "e"
+          ],
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "guru-absensi.html": {
+      "filePath": "guru-absensi.html",
+      "contentHash": "d0ea56f61576ac5b8953bc223e2521445bd289f0f64dffc5fb3a5bb30e2c99fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 619,
+      "hasStructuralAnalysis": false
+    },
+    "guru-dashboard.html": {
+      "filePath": "guru-dashboard.html",
+      "contentHash": "d70396698952367e437ef9cf3c2b3078d3132673e2e6ef1802069dc071436fd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "guru-jurnal.html": {
+      "filePath": "guru-jurnal.html",
+      "contentHash": "e8e6e541981b96607216b1fc6fe998b6c19d6239aac175c39e98732bf7d94c6d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 767,
+      "hasStructuralAnalysis": false
+    },
+    "guru-rpp.html": {
+      "filePath": "guru-rpp.html",
+      "contentHash": "77950c72f108d14288dfd49031cc7b302a434acf03eab5c8bd147726ba97ebec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 657,
+      "hasStructuralAnalysis": false
+    },
+    "guru-soal.html": {
+      "filePath": "guru-soal.html",
+      "contentHash": "0801827856b225a01d1054b54b44d013db25a854623e9980f964568f5dc878f6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2014,
+      "hasStructuralAnalysis": false
+    },
+    "index.html": {
+      "filePath": "index.html",
+      "contentHash": "4c004b3cd8eac0fde73527951855d96516a85cfb63f62f1eb8a4a767963a8791",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 91,
+      "hasStructuralAnalysis": false
+    },
+    "login.html": {
+      "filePath": "login.html",
+      "contentHash": "817a5d210b8859f516c21e9a17f442513e325a26b0ceeb564eb13ba9a0d0858c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/smoke.test.js": {
+      "filePath": "scripts/smoke.test.js",
+      "contentHash": "17217046b0e39b268163f9ce04cf47beb6281aa17f1b1c30a1a9df343dd7a328",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/.gitignore": {
+      "filePath": "supabase/.gitignore",
+      "contentHash": "1138ae260fd2c05b34256f409fa9e59b38ba11e7b446dc039e479edbb3018478",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/README.md": {
+      "filePath": "supabase/README.md",
+      "contentHash": "e30ea64ec537cf2876c61bdc54fd8b94f5b5074a53a91f5b401f3a288bad1374",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/config.toml": {
+      "filePath": "supabase/config.toml",
+      "contentHash": "a38b0220a480ffc3f034b09430ca6f9a7efa903baed00c6a23b13ceae5a85b6b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261114094748_classcraft_init_schema_v2.sql": {
+      "filePath": "supabase/migrations/20261114094748_classcraft_init_schema_v2.sql",
+      "contentHash": "f622b7014916d55150ddb0996b950e0002a6d37cb4ef74806e1a425fca4a33e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 161,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261114094910_classcraft_add_modul_ajar_rombel_index.sql": {
+      "filePath": "supabase/migrations/20261114094910_classcraft_add_modul_ajar_rombel_index.sql",
+      "contentHash": "08657197d7545c71387149c949039dd213033a91e5830c5920287b4662550546",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261114095259_classcraft_hardening_auth_rls.sql": {
+      "filePath": "supabase/migrations/20261114095259_classcraft_hardening_auth_rls.sql",
+      "contentHash": "b0d161bd4ac19d0e3368db0c1574baebc9827835dac9da22296e1f617435b2b3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 129,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261114095442_classcraft_fix_auth_token_columns.sql": {
+      "filePath": "supabase/migrations/20261114095442_classcraft_fix_auth_token_columns.sql",
+      "contentHash": "6da27ef3d025dd22bd8339ce0d896a4899dca6add9c3922c7a76eb397de2e13a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261114095509_classcraft_drop_password_hash_column.sql": {
+      "filePath": "supabase/migrations/20261114095509_classcraft_drop_password_hash_column.sql",
+      "contentHash": "aad63983f53362349b5a206ed7afccae1868d03d889defa4087908747a43737a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261114095607_classcraft_revoke_is_admin_from_anon.sql": {
+      "filePath": "supabase/migrations/20261114095607_classcraft_revoke_is_admin_from_anon.sql",
+      "contentHash": "86404c4bd1c8a652268e096b291aac7aed636a3b78496aff2ea5535fd59d488b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261115024215_classcraft_add_jurnal_presensi_paket_soal.sql": {
+      "filePath": "supabase/migrations/20261115024215_classcraft_add_jurnal_presensi_paket_soal.sql",
+      "contentHash": "c59e66399a3dfddca5ae9c7ed300f3f35ecef35ff7ed4e29479dd168ce186c98",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 130,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261115024237_classcraft_drop_legacy_jurnal_policies.sql": {
+      "filePath": "supabase/migrations/20261115024237_classcraft_drop_legacy_jurnal_policies.sql",
+      "contentHash": "2760723d30854361209af8d81570a03ad71a9322a54342ec5f1e81a93ec186ca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261115024706_classcraft_dedup_and_fk_hardening.sql": {
+      "filePath": "supabase/migrations/20261115024706_classcraft_dedup_and_fk_hardening.sql",
+      "contentHash": "b27986861e65e04bdefb958fbd7bedcd2b2b6adb4829a0a75212517326bd5022",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116113815_classcraft_rombel_ta_status_siswa.sql": {
+      "filePath": "supabase/migrations/20261116113815_classcraft_rombel_ta_status_siswa.sql",
+      "contentHash": "2c858c1295fb4d72ecffb0fc09008da17bcf4a7e319c3cdb9acb43dd523d8650",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116114405_classcraft_anggota_rombel.sql": {
+      "filePath": "supabase/migrations/20261116114405_classcraft_anggota_rombel.sql",
+      "contentHash": "a93c750bc44a45496412fd0fc936476fb905fd0df7a1e9f6ea9fbe7bea6ada0b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116114532_classcraft_drop_siswa_rombel_id.sql": {
+      "filePath": "supabase/migrations/20261116114532_classcraft_drop_siswa_rombel_id.sql",
+      "contentHash": "97c1eaccaac8668cdefd3f0228a67a543881c35483631e1f61af6a06ebb0df01",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116115205_classcraft_anggota_rombel_ta_fk.sql": {
+      "filePath": "supabase/migrations/20261116115205_classcraft_anggota_rombel_ta_fk.sql",
+      "contentHash": "83bdbed793b1f612058b59f008e8c949ab7ee14e970451b2784c7a3fb5094ff0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116115247_classcraft_admin_naik_kelas_dan_hapus_guru.sql": {
+      "filePath": "supabase/migrations/20261116115247_classcraft_admin_naik_kelas_dan_hapus_guru.sql",
+      "contentHash": "cd2c20d029ccee0ebcc8333d441a19ef8ea00a2c331adf7a5ed3f835b401c13a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 138,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116115330_classcraft_set_ta_rombel_per_tingkat.sql": {
+      "filePath": "supabase/migrations/20261116115330_classcraft_set_ta_rombel_per_tingkat.sql",
+      "contentHash": "b9b43a91e3eca33aa72f4e62b3aa0c279b0aea17e19e8c8385b5c15f49922601",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116120305_classcraft_fix_naik_kelas_aktifkan.sql": {
+      "filePath": "supabase/migrations/20261116120305_classcraft_fix_naik_kelas_aktifkan.sql",
+      "contentHash": "849d027e9ba1ab58c8911cef54bef91fa83a8b2f138ea9701d49fc8174cbc04e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116122338_classcraft_rombel_ta_2026_2027.sql": {
+      "filePath": "supabase/migrations/20261116122338_classcraft_rombel_ta_2026_2027.sql",
+      "contentHash": "0a3e69af4754d3c06a607ac74ff36ddf8f35e767ca7004e0d26c2a2fc6d80ba3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261116122347_classcraft_semester_otomatis_naik_kelas.sql": {
+      "filePath": "supabase/migrations/20261116122347_classcraft_semester_otomatis_naik_kelas.sql",
+      "contentHash": "39556bd89c219cbe3d6e70001d6af48c44b1c56e5b0eafc6071577e9e896c41b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117140811_classcraft_bank_soal.sql": {
+      "filePath": "supabase/migrations/20261117140811_classcraft_bank_soal.sql",
+      "contentHash": "043fa126913a71fe5dc0886b5b71e2e47592c786aa25b6c51a252e69413e52f6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 91,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117140916_classcraft_bank_soal_check_status.sql": {
+      "filePath": "supabase/migrations/20261117140916_classcraft_bank_soal_check_status.sql",
+      "contentHash": "29e6abf29b77cc5bce599e3b5a4f8d21183074e0c11e24ac14f70aec53c0094f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117143248_classcraft_bank_soal_versi_riwayat.sql": {
+      "filePath": "supabase/migrations/20261117143248_classcraft_bank_soal_versi_riwayat.sql",
+      "contentHash": "62494a05242244153ee4713f1fdfd31787907e03b325844f55e3c160fb022363",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117163002_classcraft_modul_ajar_rls.sql": {
+      "filePath": "supabase/migrations/20261117163002_classcraft_modul_ajar_rls.sql",
+      "contentHash": "876ddfe57610e2ab5939aa44bacd7ef4bf9fc6d9457b21eebf2853354a4a84dd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117164048_classcraft_read_rls_restrict.sql": {
+      "filePath": "supabase/migrations/20261117164048_classcraft_read_rls_restrict.sql",
+      "contentHash": "fab971a0434d2ecfab8895e691a0336cc8ba523f2e70530577a21af7017fc24d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117164302_classcraft_storage_assets_bucket.sql": {
+      "filePath": "supabase/migrations/20261117164302_classcraft_storage_assets_bucket.sql",
+      "contentHash": "c8caeaaefa0857ee23b799c975af8c93f35b1971b05b8c23a5f8b01d7c70ae52",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117164514_classcraft_presensi_guru_index.sql": {
+      "filePath": "supabase/migrations/20261117164514_classcraft_presensi_guru_index.sql",
+      "contentHash": "17354519e5a7d8f0939770b3f7776762b666b9c41222078e5691a5ddd8f07ff5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117173918_classcraft_validation_checks.sql": {
+      "filePath": "supabase/migrations/20261117173918_classcraft_validation_checks.sql",
+      "contentHash": "3ec5c1df583b68f7ec4daefba4763b4b5632f6f84b9d29a9c5805864f86ecc84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117174026_classcraft_system_monitor.sql": {
+      "filePath": "supabase/migrations/20261117174026_classcraft_system_monitor.sql",
+      "contentHash": "f8d33796c11ad43c54bbf04b8288586a761f6af612d3dd9873720fb9bb5187fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/migrations/20261117174206_classcraft_auto_backup_setup.sql": {
+      "filePath": "supabase/migrations/20261117174206_classcraft_auto_backup_setup.sql",
+      "contentHash": "2858254cade6ef5cdd5d81868a451ceec5d30e03a40302584dddf24cedd8b581",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "supabase/schema.sql": {
+      "filePath": "supabase/schema.sql",
+      "contentHash": "4543eb8e8acbcf1052adc22a2f17016ac276fa4b96450bb09abdc0f699cc9795",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 735,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
